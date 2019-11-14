@@ -16,3 +16,60 @@ PKPaymentAuthorizationViewController -- вызывает стандартный 
     [controller dismissViewControllerAnimated:controller completion:NULL];
 }
 
+
+AppleProvider — Любой официально рекомендованный сервис по обработке платежей через Apple Pay в регионе, например сер или Тинькофф
+
+Этапы — Задать желаемый список доступных типов карт.  И проверка может ли устройство производить такого прода платежи
+
+let paymentNetworks = [PKPaymentNetworkAmex, PKPaymentNetworkMasterCard, PKPaymentNetworkVisa]
+if PKPaymentAuthorizationViewController.canMakePaymentsUsingNetworks(paymentNetworks) {
+    // Pay is available!
+} else {
+    // Show your own credit card form.
+}
+
+
+Build PaymentRequest, например
+
+let request = PKPaymentRequest()
+request.supportedNetworks = paymentNetworks
+request.countryCode = "US"
+request.currencyCode = "USD"
+request.merchantIdentifier = "Replace me with your Apple Merchant ID"
+request.merchantCapabilities = .Capability3DS
+
+Потом создать объекты типа PKPaymentSummaryItem — они служат для описания покупаемых товаров
+
+let wax = PKPaymentSummaryItem(label: "Mustache Wax", amount: NSDecimalNumber(string: "10.00"))
+let discount = PKPaymentSummaryItem(label: "Discount", amount: NSDecimalNumber(string: "-1.00"))
+
+let totalAmount = wax.amount.decimalNumberByAdding(discount.amount)
+                            .decimalNumberByAdding(shipping.amount)
+let total = PKPaymentSummaryItem(label: "NSHipster", amount: totalAmount)
+
+request.paymentSummaryItems = [wax, discount, shipping, total]
+
+В качестве товара помимо собственно товаров также могут быть вписаны дополнительные услуги(например стоимость доставки) или скидки(т.е. Могут быть товары с отрицательной ценой), но общая сумма заказа должна быть больше нуля
+
+
+Полученные данные собираются и презентяться на vc 
+
+let viewController = PKPaymentAuthorizationViewController(paymentRequest: request)
+viewController.delegate = self
+presentViewController(viewController, animated: true, completion: nil)
+
+Тайм лайн покупки через Apple Pay можно описать:
+
+Build request
+Present PKPaymentAuthorizationViewController
+Юзер подтверждает оплату
+Кнопка превращает в спиннер
+Вызывается paymentAuthorizationViewController:didAuthorizePayment:completion: , который выполняется асинхронно, внутри этого метода необходимо совершить связь с сервером, запрос, совершение оплаты.	
+После этого в комплитион обработать результат запроса 
+После этого вызывается метод didFinish
+
+В стандартном pop-up`e от Apple Pay можно задать место куда доставить товар, если это необходимо. Задание места программируется в отдельном месте делегата  paymentAuthorizationViewController:didSelectShippingMethod:completion: 
+И позже стоимость доставки, да и сама доставка как она есть, добавляется в условную корзину как отдельный товар. Это PKShippingMethod который является наследником класса PKPaymentSummaryItem. Там можно задать стоимость и тип доставки. Имеется возможность как предоставить пользователю фиксированный список с локацияму, куда возможно доставить. Так и динамически вычислять стоимость на основе введенных пользователем данных при помощи задания requiredShippingAddressFields параметра в PKPaymentRequest. В итоге полученный адрес сохраняется и его потом можно выбирать из списка(как выбирать из списка раннее веденных карт) Смену выбора адреса можно обработать делегатом, в методе 
+paymentAuthorizationViewController:didSelectShippingAddress:completion: в нем расчитывается стоимость доставки и после рассчитанные параметры отправляются калбэк-параметрами в данном методе 
+
+
