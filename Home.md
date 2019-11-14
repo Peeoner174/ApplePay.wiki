@@ -9,3 +9,10 @@ Payment Processing Certificate -- сертификат позволяет иде
 
 class PKPaymentRequest -- используется для заполнения и энкапсуляции всех данных, необходимых для платежа. Включая merchant вид товара, стоимость, методы оплаты, колличество товара, возможные используемые карты и т.д.
 
+PKPaymentAuthorizationViewController -- вызывает стандартный поп-ап. Часть действий происходящих в делегате можно обработать(реализовав делегат PKPaymentAuthorizationViewControllerDelegate) нажатие на клавишу, изменение жизненного стейта окна.
+Баг с блокированием приложения после закрытия окна с оплатой реешается так - 
+(void)paymentAuthorizationViewControllerDidFinish:(PKPaymentAuthorizationViewController *)controller {
+    NSLog(@"finish");
+    [controller dismissViewControllerAnimated:controller completion:NULL];
+}
+
