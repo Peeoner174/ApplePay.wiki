@@ -88,3 +88,6 @@ Payment data token содержит закодированную информа�
 Состоит из data, header, signature, version.
 
 
+PKPaymentSummaryItemTypePending -- A summary item representing an estimated or unknown cost.
+PKPaymentSummaryItemTypeFinal -- A summary item representing the known, final cost.
+ 
