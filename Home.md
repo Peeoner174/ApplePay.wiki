@@ -94,6 +94,7 @@ canMakePaymentsUsingNetworks -- Returns whether the user can make payments throu
 User may not be able to make payments for a variety of reasons. For example, this functionality may not be supported by their hardware, or it may be restricted by parental controls.
 
 If there are no configured payment cards, this method always returns NO.
+canMakePaymentsMethod -- Отображает, поддерживает ли устройство данный вид оплаты. В случае, если этот метод возвращает false имеет смысл скрыть кнопку applePay
 
 
 If you do not know the actual cost when the payment is authorized (for example, a taxi fare), make a subtotal summary item using the PKPaymentSummaryItemTypePending type and a 0.0 amount. For the grand total, use a positive non-zero amount and the PKPaymentSummaryItemTypePending type. The system then shows the cost as pending without a numeric amount.
