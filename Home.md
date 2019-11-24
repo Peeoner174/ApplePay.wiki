@@ -90,4 +90,9 @@ Payment data token содержит закодированную информа�
 
 PKPaymentSummaryItemTypePending -- A summary item representing an estimated or unknown cost.
 PKPaymentSummaryItemTypeFinal -- A summary item representing the known, final cost.
+canMakePaymentsUsingNetworks -- Returns whether the user can make payments through the specified network.
+User may not be able to make payments for a variety of reasons. For example, this functionality may not be supported by their hardware, or it may be restricted by parental controls.
+
+If there are no configured payment cards, this method always returns NO.
+
  
