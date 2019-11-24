@@ -95,4 +95,6 @@ User may not be able to make payments for a variety of reasons. For example, thi
 
 If there are no configured payment cards, this method always returns NO.
 
+
+If you do not know the actual cost when the payment is authorized (for example, a taxi fare), make a subtotal summary item using the PKPaymentSummaryItemTypePending type and a 0.0 amount. For the grand total, use a positive non-zero amount and the PKPaymentSummaryItemTypePending type. The system then shows the cost as pending without a numeric amount.
  
