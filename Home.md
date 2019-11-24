@@ -99,4 +99,8 @@ If there are no configured payment cards, this method always returns NO.
 If you do not know the actual cost when the payment is authorized (for example, a taxi fare), make a subtotal summary item using the PKPaymentSummaryItemTypePending type and a 0.0 amount. For the grand total, use a positive non-zero amount and the PKPaymentSummaryItemTypePending type. The system then shows the cost as pending without a numeric amount.
 PKPaymentSummaryItem который отображает скидку имеет отрицательную цену 
 Финальная стоимость должна быть положительна и больше нуля
+В модальном окне apple pay можно запрашивать также данные о покупателя, адрес, телефон, email, задавать какие из полей будут обязательны для заполнения, какие нет. Передавать закешированные введенные ранее данные пользователя, для того, чтобы юзер мог в дальнейшем выбрать нужный адрес из списка. Также есть автоподстановка и возможность взятие телефона и электронной почты из контактов в телефоне.
+Пример с описанными возможностями 
+https://github.com/wangshunzi/ApplePayDemo
+
  
